@@ -42,7 +42,7 @@ scripts/            Build and validation helpers
 
 - [Deploy to testnet](./docs/deploy-testnet.md)
 - [Error codes](./docs/error-codes.md)
-- [Fee calculation](./docs/fee-calculation.md)
+- [Fee calculation](./docs/fee-calculation-fixes.md)
 - [Contract overview](./contracts/README.md)
 - [Contributing](./CONTRIBUTING.md)
 
