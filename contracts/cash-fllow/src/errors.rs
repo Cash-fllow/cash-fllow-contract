@@ -1,6 +1,6 @@
 use soroban_sdk::contracterror;
 
-/// Errors that can be returned by the MarketX contract.
+/// Errors that can be returned by the Cash-fllow contract.
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 pub enum ContractError {

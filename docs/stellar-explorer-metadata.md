@@ -1,7 +1,7 @@
 # Integration with Stellar Explorer Metadata
 ## Task #213 — DevEx & Ecosystem Tooling
 
-This task improves how the MarketX contract appears on Stellar explorers (including Stellar.expert) by embedding contract metadata in the WASM and documenting optional off-chain metadata publication.
+This task improves how the Cash-fllow contract appears on Stellar explorers (including Stellar.expert) by embedding contract metadata in the WASM and documenting optional off-chain metadata publication.
 
 ---
 
@@ -63,4 +63,4 @@ After deployment, verify that metadata is discoverable:
 
 ## 5) Outcome
 
-MarketX now exposes cleaner project identity metadata for ecosystem tooling and contract explorers, improving discoverability and trust for non-technical users.
+Cash-fllow now exposes cleaner project identity metadata for ecosystem tooling and contract explorers, improving discoverability and trust for non-technical users.

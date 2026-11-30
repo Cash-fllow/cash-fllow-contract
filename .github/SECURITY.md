@@ -1,6 +1,6 @@
 # Security Policy
 
-MarketX is an escrow smart contract. Please report suspected vulnerabilities privately so maintainers can investigate and ship fixes before details are public.
+Cash-fllow is an escrow smart contract. Please report suspected vulnerabilities privately so maintainers can investigate and ship fixes before details are public.
 
 ## Supported Versions
 

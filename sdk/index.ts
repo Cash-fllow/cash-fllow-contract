@@ -1,11 +1,11 @@
 /**
- * MarketX Contract — TypeScript SDK
+ * Cash-fllow Contract — TypeScript SDK
  *
- * Auto-generated SDK for frontend integration with the MarketX escrow contract.
+ * Auto-generated SDK for frontend integration with the Cash-fllow escrow contract.
  * Provides type definitions, error codes, and helper utilities.
  *
  * Usage:
- *   import { Escrow, getContractError } from '@marketx/sdk';
+ *   import { Escrow, getContractError } from '@cash-fllow/sdk';
  *
  * Available exports:
  *   - types.ts: All contract types (Escrow, Milestone, Events, etc.)

@@ -8,7 +8,7 @@ This directory is a Cargo workspace — every subdirectory is automatically a wo
 
 ```
 contracts/
-└── marketx/          # Escrow contract for marketplace settlement
+└── Cash-fllow/          # Escrow contract for marketplace settlement
     ├── Cargo.toml    # Inherits versions from workspace root
     ├── Makefile      # Per-contract shortcuts (build, test, fmt)
     └── src/
@@ -24,7 +24,7 @@ tools/
 
 ---
 
-## Contract: `marketx`
+## Contract: `Cash-fllow`
 
 The core escrow contract. Handles the full lifecycle of a marketplace transaction between a buyer and a seller, with optional arbiter and fee management.
 

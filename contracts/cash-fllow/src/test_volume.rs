@@ -1,4 +1,4 @@
-//! Volume Discount Tests for the Lumenbay escrow contract
+//! Volume Discount Tests for the Cash-fllow escrow contract
 //!
 //! Tests for verifying volume-based fee discount functionality
 //!

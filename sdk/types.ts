@@ -1,8 +1,8 @@
 /**
- * MarketX Contract — TypeScript Type Definitions
+ * Cash-fllow Contract — TypeScript Type Definitions
  *
  * Auto-generated from Rust contract types for frontend integration.
- * These types mirror the Soroban contract types defined in contracts/marketx/src/types.rs
+ * These types mirror the Soroban contract types defined in contracts/cash-fllow/src/types.rs
  *
  * Usage:
  *   import { Escrow, EscrowStatus, EscrowItem } from './types';

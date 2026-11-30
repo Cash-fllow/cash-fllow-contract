@@ -4,7 +4,7 @@
 # Issue #210 — Contract Simulation Script for Edge Cases
 #
 # Measures resource consumption (CPU instructions, memory, ledger entries) for
-# large bulk operations and boundary-condition flows on the MarketX contract.
+# large bulk operations and boundary-condition flows on the Cash-fllow contract.
 #
 # Prerequisites:
 #   - stellar-cli v25+ installed and on PATH

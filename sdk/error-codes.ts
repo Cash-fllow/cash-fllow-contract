@@ -1,12 +1,12 @@
 /**
- * MarketX Contract — Error Code Mapping
+ * Cash-fllow Contract — Error Code Mapping
  *
  * Maps every `ContractError` discriminant to a user-friendly message and an
  * optional recovery hint. Import this file into any frontend or SDK that
- * interacts with the MarketX escrow contract.
+ * interacts with the Cash-fllow escrow contract.
  *
  * Usage:
- *   import { getContractError, MARKETX_ERRORS } from './error-codes';
+ *   import { getContractError, CASH_FLLOW_ERRORS } from './error-codes';
  *
  *   const err = getContractError(10);
  *   // { code: 'EscrowNotFound', message: 'Escrow not found.', recovery: 'Check that the escrow ID is correct.' }
@@ -21,7 +21,7 @@ export interface ContractErrorInfo {
   recovery: string;
 }
 
-export const MARKETX_ERRORS: Readonly<Record<number, ContractErrorInfo>> = {
+export const CASH_FLLOW_ERRORS: Readonly<Record<number, ContractErrorInfo>> = {
   // ── Access Control ────────────────────────────────────────────────────────
   1: {
     code: 'NotAdmin',
@@ -359,7 +359,7 @@ export const MARKETX_ERRORS: Readonly<Record<number, ContractErrorInfo>> = {
  * Returns `undefined` when the code is not recognised.
  */
 export function getContractError(code: number): ContractErrorInfo | undefined {
-  return MARKETX_ERRORS[code];
+  return CASH_FLLOW_ERRORS[code];
 }
 
 /**
@@ -367,5 +367,5 @@ export function getContractError(code: number): ContractErrorInfo | undefined {
  * Falls back to a generic message when the code is unknown.
  */
 export function getErrorMessage(code: number): string {
-  return MARKETX_ERRORS[code]?.message ?? `Unknown contract error (code ${code}).`;
+  return CASH_FLLOW_ERRORS[code]?.message ?? `Unknown contract error (code ${code}).`;
 }

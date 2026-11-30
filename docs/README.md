@@ -1,6 +1,6 @@
 # Documentation Index
 
-This directory contains technical notes, implementation summaries, examples, and metadata used by the MarketX contract and companion tooling.
+This directory contains technical notes, implementation summaries, examples, and metadata used by the Cash-fllow contract and companion tooling.
 
 | File | Description |
 | ---- | ----------- |
@@ -13,4 +13,4 @@ This directory contains technical notes, implementation summaries, examples, and
 | [`stellar-explorer-metadata.md`](./stellar-explorer-metadata.md) | Documentation for on-chain and off-chain Stellar explorer metadata. |
 | [`volume-discount-implementation.md`](./volume-discount-implementation.md) | Implementation notes for volume-based fee discounts. |
 | [`volume-discount-plan.md`](./volume-discount-plan.md) | Planning notes for volume-based fee discount tiers. |
-| [`web3-dashboard-mock.md`](./web3-dashboard-mock.md) | Product-facing dashboard mock and KPI mapping for MarketX operations. |
+| [`web3-dashboard-mock.md`](./web3-dashboard-mock.md) | Product-facing dashboard mock and KPI mapping for Cash-fllow operations. |

@@ -1,4 +1,4 @@
-//! fees operations for the MarketX escrow contract.
+//! fees operations for the Cash-fllow escrow contract.
 
 use crate::*;
 use soroban_sdk::*;

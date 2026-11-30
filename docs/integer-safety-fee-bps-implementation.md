@@ -81,7 +81,7 @@ Using `saturating_mul` prevents overflow at intermediate step.
 
 | File | Changes |
 |------|---------|
-| `contracts/marketx/src/lib.rs` | Added helper function, fixed release_escrow, fixed add_pending_fee |
+| `contracts/cash-fllow/src/lib.rs` | Added helper function, fixed release_escrow, fixed add_pending_fee |
 
 ---
 

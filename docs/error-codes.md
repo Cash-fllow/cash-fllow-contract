@@ -1,4 +1,4 @@
-# MarketX Contract — Error Code Reference
+# Cash-fllow Contract — Error Code Reference
 
 Every public function that can fail returns a `ContractError`. On-chain, these are represented as `u32` discriminants. This document maps each code to a human-readable message so that frontends and integrators can display meaningful feedback.
 

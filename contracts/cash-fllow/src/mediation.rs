@@ -1,4 +1,4 @@
-//! mediation operations for the MarketX escrow contract.
+//! mediation operations for the Cash-fllow escrow contract.
 
 use crate::*;
 use soroban_sdk::*;

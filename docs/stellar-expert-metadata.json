@@ -1,9 +1,9 @@
 {
-  "name": "MarketX Escrow",
-  "description": "Soroban escrow for the Lumenbay P2P marketplace: buyer-funded escrow, delivery release, disputes and configurable fees.",
-  "homepage": "https://github.com/MarketXpress/MarketX-contract",
-  "repository": "https://github.com/MarketXpress/MarketX-contract",
-  "source": "https://github.com/MarketXpress/MarketX-contract/tree/main/contracts/marketx",
+  "name": "Cash-fllow Escrow",
+  "description": "Soroban escrow for the Cash-fllow P2P marketplace: buyer-funded escrow, delivery release, disputes and configurable fees.",
+  "homepage": "https://github.com/Cash-fllow/cash-fllow-contract",
+  "repository": "https://github.com/Cash-fllow/cash-fllow-contract",
+  "source": "https://github.com/Cash-fllow/cash-fllow-contract/tree/main/contracts/cash-fllow",
   "version": "v1.0.0",
   "tags": [
     "stellar",
@@ -11,5 +11,5 @@
     "escrow",
     "marketplace"
   ],
-  "icon": "https://raw.githubusercontent.com/MarketXpress/MarketX-contract/main/docs/assets/marketx-icon.png"
+  "icon": "https://raw.githubusercontent.com/Cash-fllow/cash-fllow-contract/main/docs/assets/Cash-fllow-icon.png"
 }

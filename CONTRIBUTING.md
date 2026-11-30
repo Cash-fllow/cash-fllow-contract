@@ -1,6 +1,6 @@
-# Contributing to MarketX Contract
+# Contributing to Cash-fllow Contract
 
-Thank you for contributing to the MarketX smart contract. This guide covers everything you need to set up, build, test, and submit quality contributions.
+Thank you for contributing to the Cash-fllow smart contract. This guide covers everything you need to set up, build, test, and submit quality contributions.
 
 ---
 

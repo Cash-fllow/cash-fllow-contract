@@ -1,4 +1,4 @@
-//! utilities operations for the MarketX escrow contract.
+//! utilities operations for the Cash-fllow escrow contract.
 
 use crate::*;
 use soroban_sdk::xdr::ToXdr;

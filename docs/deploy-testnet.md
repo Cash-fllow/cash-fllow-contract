@@ -1,4 +1,4 @@
-# Deploying Lumenbay to Stellar testnet
+# Deploying Cash-fllow to Stellar testnet
 
 A step-by-step runbook. Every command was used for the current testnet deployment.
 
@@ -40,31 +40,31 @@ cargo clippy --all-targets -- -D warnings
 stellar contract build
 ```
 
-Output: `target/wasm32v1-none/release/marketx.wasm`. The printed **Wasm hash** identifies this exact build.
+Output: `target/wasm32v1-none/release/Cash-fllow.wasm`. The printed **Wasm hash** identifies this exact build.
 
 ## 3. Create a funded deployer identity
 
 ```bash
-stellar keys generate lumenbay-deployer --network testnet --fund
-stellar keys address lumenbay-deployer
+stellar keys generate Cash-fllow-deployer --network testnet --fund
+stellar keys address Cash-fllow-deployer
 ```
 
 `--fund` asks Friendbot for free test XLM. The secret key is stored locally in
-`~/.config/stellar/identity/lumenbay-deployer.toml`. Never commit or share it.
+`~/.config/stellar/identity/Cash-fllow-deployer.toml`. Never commit or share it.
 This identity becomes the contract admin.
 
 ## 4. Deploy
 
 ```bash
 stellar contract deploy \
-  --wasm target/wasm32v1-none/release/marketx.wasm \
-  --source-account lumenbay-deployer \
+  --wasm target/wasm32v1-none/release/Cash-fllow.wasm \
+  --source-account Cash-fllow-deployer \
   --network testnet \
-  --alias lumenbay-escrow
+  --alias Cash-fllow-escrow
 ```
 
 The printed `C…` address is the contract ID. `--alias` lets later commands use
-`--id lumenbay-escrow`.
+`--id Cash-fllow-escrow`.
 
 ## 5. Initialize immediately
 
@@ -72,8 +72,8 @@ The printed `C…` address is the contract ID. `--alias` lets later commands use
 initialize. Run it straight after deploying, then verify the admin.
 
 ```bash
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-deployer --network testnet -- \
-  initialize --admin lumenbay-deployer --fee_collector lumenbay-deployer \
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-deployer --network testnet -- \
+  initialize --admin Cash-fllow-deployer --fee_collector Cash-fllow-deployer \
   --fee_bps 100 --min_fee 0 --max_fee 0
 ```
 
@@ -84,9 +84,9 @@ stellar contract invoke --id lumenbay-escrow --source-account lumenbay-deployer 
 Read-only calls with `--send=no` are simulated and cost nothing.
 
 ```bash
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-deployer --network testnet --send=no -- get_admin
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-deployer --network testnet --send=no -- get_fee_bps
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-deployer --network testnet --send=no -- is_paused
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-deployer --network testnet --send=no -- get_admin
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-deployer --network testnet --send=no -- get_fee_bps
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-deployer --network testnet --send=no -- is_paused
 ```
 
 A second `initialize` must fail with `Error(Contract, #182)` (`AlreadyInitialized`).
@@ -96,20 +96,20 @@ A second `initialize` must fail with `Error(Contract, #182)` (`AlreadyInitialize
 Amounts are in stroops: 1 XLM = 10,000,000.
 
 ```bash
-stellar keys generate lumenbay-test-buyer  --network testnet --fund
-stellar keys generate lumenbay-test-seller --network testnet --fund
+stellar keys generate Cash-fllow-test-buyer  --network testnet --fund
+stellar keys generate Cash-fllow-test-seller --network testnet --fund
 XLM=$(stellar contract id asset --asset native --network testnet)
 
 # Buyer creates a 10 XLM escrow; prints the escrow id
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-test-buyer --network testnet -- \
-  create_escrow --buyer lumenbay-test-buyer --seller lumenbay-test-seller --token $XLM --amount 100000000
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-test-buyer --network testnet -- \
+  create_escrow --buyer Cash-fllow-test-buyer --seller Cash-fllow-test-seller --token $XLM --amount 100000000
 
 # Buyer locks the funds in the contract
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-test-buyer --network testnet -- \
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-test-buyer --network testnet -- \
   fund_escrow --escrow_id 1
 
 # Buyer confirms delivery; seller receives amount minus the fee
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-test-buyer --network testnet -- \
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-test-buyer --network testnet -- \
   release_escrow --escrow_id 1
 ```
 
@@ -120,8 +120,8 @@ Funding the same escrow twice fails with `#91` (`EscrowAlreadyFunded`).
 ## Withdrawing fees
 
 ```bash
-stellar contract invoke --id lumenbay-escrow --source-account lumenbay-deployer --network testnet --send=no -- \
-  get_pending_fee --collector lumenbay-deployer --token $XLM
+stellar contract invoke --id Cash-fllow-escrow --source-account Cash-fllow-deployer --network testnet --send=no -- \
+  get_pending_fee --collector Cash-fllow-deployer --token $XLM
 ```
 
 Then call `withdraw_fees` as the fee collector (see `src/fees.rs` for its arguments).
@@ -177,7 +177,7 @@ diff every `#[contracttype]` that is written to storage, especially `Escrow`,
 `DataKey` and `VolumeTierConfig`:
 
 ```bash
-git diff <old-commit> <new-commit> -- contracts/marketx/src/types.rs
+git diff <old-commit> <new-commit> -- contracts/cash-fllow/src/types.rs
 ```
 
 Never remove, reorder, rename or retype a stored field. To retire a feature,
@@ -201,13 +201,13 @@ upgrade target is the unmodified new wasm.
 
 ```bash
 git worktree add --detach ../old-rehearsal <old-commit>
-# in ../old-rehearsal/contracts/marketx/src/types.rs set
+# in ../old-rehearsal/contracts/cash-fllow/src/types.rs set
 #   UPGRADE_TIMELOCK_LEDGERS = 1 and APPEAL_WINDOW_LEDGERS = 1
 stellar contract build --manifest-path ../old-rehearsal/Cargo.toml
-stellar contract deploy --wasm ../old-rehearsal/target/wasm32v1-none/release/marketx.wasm \
-  --source-account lumenbay-deployer --network testnet --alias lumenbay-rehearsal
-stellar contract invoke --id lumenbay-rehearsal --source-account lumenbay-deployer --network testnet -- \
-  initialize --admin lumenbay-deployer --fee_collector lumenbay-deployer --fee_bps 100 --min_fee 0 --max_fee 0
+stellar contract deploy --wasm ../old-rehearsal/target/wasm32v1-none/release/Cash-fllow.wasm \
+  --source-account Cash-fllow-deployer --network testnet --alias Cash-fllow-rehearsal
+stellar contract invoke --id Cash-fllow-rehearsal --source-account Cash-fllow-deployer --network testnet -- \
+  initialize --admin Cash-fllow-deployer --fee_collector Cash-fllow-deployer --fee_bps 100 --min_fee 0 --max_fee 0
 ```
 
 Create and fund escrows as in section 7. `metadata` is hex-encoded bytes passed
@@ -215,13 +215,13 @@ as a JSON string. The contract rejects duplicate metadata (`#70`), so vary the
 nonce:
 
 ```bash
-META=$(printf '%s' "lumenbay:<order-uuid>:<listing-uuid>:1" | xxd -p -c 256)
-stellar contract invoke --id lumenbay-rehearsal --source-account lumenbay-test-buyer --network testnet -- \
-  create_escrow --buyer lumenbay-test-buyer --seller lumenbay-test-seller --token $XLM \
+META=$(printf '%s' "Cash-fllow:<order-uuid>:<listing-uuid>:1" | xxd -p -c 256)
+stellar contract invoke --id Cash-fllow-rehearsal --source-account Cash-fllow-test-buyer --network testnet -- \
+  create_escrow --buyer Cash-fllow-test-buyer --seller Cash-fllow-test-seller --token $XLM \
   --amount 10000000 --metadata "\"$META\""
 # Disputed state:
-stellar contract invoke --id lumenbay-rehearsal --source-account lumenbay-test-buyer --network testnet -- \
-  refund_escrow --escrow_id 3 --initiator lumenbay-test-buyer --amount 30000000 \
+stellar contract invoke --id Cash-fllow-rehearsal --source-account Cash-fllow-test-buyer --network testnet -- \
+  refund_escrow --escrow_id 3 --initiator Cash-fllow-test-buyer --amount 30000000 \
   --reason '"ProductNotReceived"' --evidence_hash abcd
 ```
 
@@ -247,11 +247,11 @@ upgrade):
 ```bash
 git checkout main && git pull                # after merging fix/fee-volume-discount
 stellar contract build                       # must print Wasm Hash 942b3bee…
-stellar contract upload --wasm target/wasm32v1-none/release/marketx.wasm \
-  --source-account lumenbay-deployer --network testnet      # prints the hash
-stellar contract invoke --id $ID --source-account lumenbay-deployer --network testnet -- \
+stellar contract upload --wasm target/wasm32v1-none/release/Cash-fllow.wasm \
+  --source-account Cash-fllow-deployer --network testnet      # prints the hash
+stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet -- \
   propose_upgrade --new_wasm_hash 942b3bee71b620b5556c1d6b7b780b41ba09a98ee0d9a300a2c7aa9208dd176e
-stellar contract invoke --id $ID --source-account lumenbay-deployer --network testnet --send=no -- \
+stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet --send=no -- \
   get_pending_upgrade
 ```
 
@@ -262,7 +262,7 @@ first and then propose again. Proposing again restarts the 48-hour timelock.
 
 ```bash
 stellar ledger latest --network testnet      # wait until "sequence" >= 5891479
-stellar contract invoke --id $ID --source-account lumenbay-deployer --network testnet -- \
+stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet -- \
   execute_upgrade
 ```
 
@@ -275,11 +275,11 @@ until this runs. Set the intended tiers of 1,000 / 10,000 / 100,000 XLM
 (1% / 2.5% / 5% off the fee):
 
 ```bash
-stellar contract invoke --id $ID --source-account lumenbay-deployer --network testnet -- \
+stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet -- \
   set_volume_tiers --tier_1_threshold 10000000000 --tier_2_threshold 100000000000 \
   --tier_3_threshold 1000000000000 --tier_1_discount_bps 100 --tier_2_discount_bps 250 \
   --tier_3_discount_bps 500
-stellar contract invoke --id $ID --source-account lumenbay-deployer --network testnet --send=no -- \
+stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet --send=no -- \
   get_volume_tiers
 ```
 
@@ -290,9 +290,9 @@ To turn volume discounts off entirely, pass `0` for all three discounts.
 ```bash
 stellar contract fetch --id $ID --network testnet --out-file upgraded.wasm
 shasum -a 256 upgraded.wasm                  # must equal 942b3bee…
-stellar contract info meta --id $ID --network testnet   # name: "Lumenbay Escrow"
+stellar contract info meta --id $ID --network testnet   # name: "Cash-fllow Escrow"
 for i in 1 2 3 4 5; do
-  stellar contract invoke --id $ID --source-account lumenbay-deployer --network testnet --send=no -- \
+  stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet --send=no -- \
     get_escrow --escrow_id $i
 done
 ```

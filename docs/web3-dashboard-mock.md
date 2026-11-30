@@ -7,7 +7,7 @@ This document provides a stakeholder-friendly dashboard blueprint that maps cont
 
 ## 1) Purpose
 
-The MarketX escrow contract already emits enough information for a complete operational dashboard. This mock documentation translates on-chain concepts into business-facing tiles, charts, and workflow views.
+The Cash-fllow escrow contract already emits enough information for a complete operational dashboard. This mock documentation translates on-chain concepts into business-facing tiles, charts, and workflow views.
 
 Primary audience:
 - Product managers
@@ -90,7 +90,7 @@ Primary audience:
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ MarketX Protocol Dashboard                               [7d] [30d] [90d]│
+│ Cash-fllow Protocol Dashboard                               [7d] [30d] [90d]│
 ├───────────────┬───────────────┬───────────────┬──────────────────────────┤
 │ Volume        │ Open Escrows  │ Settlement %  │ Dispute %                │
 │ 1,284,331 XLM │ 184           │ 94.2%         │ 1.8%                     │

@@ -5,7 +5,7 @@
 
 ## 1. Executive Summary
 
-Successfully implemented a volume-based fee discount system for the MarketX escrow smart contract on the Stellar Soroban platform. This feature rewards high-volume traders with progressive discounts on transaction fees.
+Successfully implemented a volume-based fee discount system for the Cash-fllow escrow smart contract on the Stellar Soroban platform. This feature rewards high-volume traders with progressive discounts on transaction fees.
 
 ### Key Outcomes:
 - **Build Status**: ✅ Compiles successfully
@@ -38,7 +38,7 @@ Successfully implemented a volume-based fee discount system for the MarketX escr
 
 ## 4. Files Modified
 
-### 4.1 contracts/marketx/src/types.rs
+### 4.1 contracts/cash-fllow/src/types.rs
 
 **New Types Added:**
 ```rust
@@ -69,14 +69,14 @@ pub struct VolumeUpdatedEvent {
 - `get_tier(volume)` → returns tier (0-3)
 - `get_discount_bps(tier)` → returns discount in bps
 
-### 4.2 contracts/marketx/src/errors.rs
+### 4.2 contracts/cash-fllow/src/errors.rs
 
 **New Error Added:**
 ```rust
 FeeCalculationOverflow = 100,
 ```
 
-### 4.3 contracts/marketx/src/lib.rs
+### 4.3 contracts/cash-fllow/src/lib.rs
 
 **New Public Functions:**
 ```rust
