@@ -82,8 +82,9 @@ jobs:
       - name: Install cargo-audit
         run: cargo install cargo-audit
       # These advisories are in transitive dependencies pinned by
-      # soroban-sdk. They are tracked in the Week 1 security issue and are
-      # re-evaluated when the SDK is upgraded. Every other advisory fails CI.
+      # soroban-sdk / host toolchain crates. They are tracked in the security
+      # issue and re-evaluated when SDK/toolchain upgrades land. Every other
+      # advisory fails CI.
       - name: Run cargo audit
         run: |
           cargo audit \
@@ -123,6 +124,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check Rust module reachability
         run: python3 scripts/check_rust_modules.py
+
+  docs-links:
+    name: Documentation Links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check documentation links
+        run: python3 scripts/check_docs_links.py
 
   sdk-parity:
     name: SDK Error Code Parity

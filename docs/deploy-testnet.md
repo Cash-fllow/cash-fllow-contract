@@ -21,10 +21,12 @@ Testnet is reset periodically by the Stellar Development Foundation. After a res
 ## Prerequisites
 
 ```bash
-rustup target add wasm32v1-none      # Soroban build target
+rustup target add wasm32v1-none wasm32-unknown-unknown
 cargo install --locked stellar-cli   # or: brew install stellar-cli
 stellar --version
 ```
+
+> The runbook below uses the deployed contract IDs/names from the current testnet deployment (`Cash-fllow-deployer`, `Cash-fllow-escrow`, and the recorded Wasm hash). For a fresh deployment, keep the same steps but substitute your own identity/alias names and record the new contract ID/Wasm hash.
 
 ## 1. Test the contract
 
@@ -40,7 +42,7 @@ cargo clippy --all-targets -- -D warnings
 stellar contract build
 ```
 
-Output: `target/wasm32v1-none/release/Cash-fllow.wasm`. The printed **Wasm hash** identifies this exact build.
+Output: `target/wasm32v1-none/release/cash_fllow.wasm` (or `make build-prod` for the optimized artifact `cash_fllow.opt.wasm`). The printed **Wasm hash** identifies this exact build.
 
 ## 3. Create a funded deployer identity
 
@@ -57,7 +59,7 @@ This identity becomes the contract admin.
 
 ```bash
 stellar contract deploy \
-  --wasm target/wasm32v1-none/release/Cash-fllow.wasm \
+  --wasm target/wasm32v1-none/release/cash_fllow.wasm \
   --source-account Cash-fllow-deployer \
   --network testnet \
   --alias Cash-fllow-escrow
@@ -204,7 +206,7 @@ git worktree add --detach ../old-rehearsal <old-commit>
 # in ../old-rehearsal/contracts/cash-fllow/src/types.rs set
 #   UPGRADE_TIMELOCK_LEDGERS = 1 and APPEAL_WINDOW_LEDGERS = 1
 stellar contract build --manifest-path ../old-rehearsal/Cargo.toml
-stellar contract deploy --wasm ../old-rehearsal/target/wasm32v1-none/release/Cash-fllow.wasm \
+stellar contract deploy --wasm ../old-rehearsal/target/wasm32v1-none/release/cash_fllow.wasm \
   --source-account Cash-fllow-deployer --network testnet --alias Cash-fllow-rehearsal
 stellar contract invoke --id Cash-fllow-rehearsal --source-account Cash-fllow-deployer --network testnet -- \
   initialize --admin Cash-fllow-deployer --fee_collector Cash-fllow-deployer --fee_bps 100 --min_fee 0 --max_fee 0
@@ -215,7 +217,7 @@ as a JSON string. The contract rejects duplicate metadata (`#70`), so vary the
 nonce:
 
 ```bash
-META=$(printf '%s' "Cash-fllow:<order-uuid>:<listing-uuid>:1" | xxd -p -c 256)
+META=$(printf '%s' "cash-fllow:<order-uuid>:<listing-uuid>:1" | xxd -p -c 256)
 stellar contract invoke --id Cash-fllow-rehearsal --source-account Cash-fllow-test-buyer --network testnet -- \
   create_escrow --buyer Cash-fllow-test-buyer --seller Cash-fllow-test-seller --token $XLM \
   --amount 10000000 --metadata "\"$META\""
@@ -247,7 +249,7 @@ upgrade):
 ```bash
 git checkout main && git pull                # after merging fix/fee-volume-discount
 stellar contract build                       # must print Wasm Hash 942b3bee…
-stellar contract upload --wasm target/wasm32v1-none/release/Cash-fllow.wasm \
+stellar contract upload --wasm target/wasm32v1-none/release/cash_fllow.wasm \
   --source-account Cash-fllow-deployer --network testnet      # prints the hash
 stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet -- \
   propose_upgrade --new_wasm_hash 942b3bee71b620b5556c1d6b7b780b41ba09a98ee0d9a300a2c7aa9208dd176e
@@ -290,7 +292,7 @@ To turn volume discounts off entirely, pass `0` for all three discounts.
 ```bash
 stellar contract fetch --id $ID --network testnet --out-file upgraded.wasm
 shasum -a 256 upgraded.wasm                  # must equal 942b3bee…
-stellar contract info meta --id $ID --network testnet   # name: "Cash-fllow Escrow"
+stellar contract info meta --id $ID --network testnet   # name: "Cash-fllow Escrow" (contract meta)
 for i in 1 2 3 4 5; do
   stellar contract invoke --id $ID --source-account Cash-fllow-deployer --network testnet --send=no -- \
     get_escrow --escrow_id $i

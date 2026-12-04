@@ -8,23 +8,30 @@ This directory is a Cargo workspace — every subdirectory is automatically a wo
 
 ```
 contracts/
-└── Cash-fllow/          # Escrow contract for marketplace settlement
-    ├── Cargo.toml    # Inherits versions from workspace root
-    ├── Makefile      # Per-contract shortcuts (build, test, fmt)
-    └── src/
-        ├── lib.rs        # Contract entrypoints (all public functions)
-        ├── types.rs      # Shared types, events, and constants
-        ├── errors.rs     # ContractError variants (stable discriminants)
-        ├── test.rs       # Unit & integration tests
-        ├── test_integer_safety.rs  # Overflow / boundary tests
-        ├── test_volume.rs          # Bulk-operation tests
-tools/
-    └── tarpaulin.rs                # Coverage helpers (not compiled into the contract)
+└── cash-fllow/                    # Escrow contract for marketplace settlement
+    ├── Cargo.toml              # Inherits versions from workspace root
+    ├── Makefile                # Per-contract shortcuts (build, test, fmt)
+    ├── src/
+    │   ├── lib.rs              # Contract entrypoints (all public functions)
+    │   ├── admin.rs            # Admin, pause, and upgrade controls
+    │   ├── escrow.rs           # Escrow creation and queries
+    │   ├── lifecycle.rs        # Funding, release, refund, and dispute flows
+    │   ├── mediation.rs        # Mediation settlement flow
+    │   ├── fees.rs             # Fee config, collection, and volume tiers
+    │   ├── token_controls.rs   # Token-level circuit breaker
+    │   ├── utilities.rs        # Shared helpers and invariants
+    │   ├── types.rs            # Shared types, events, and constants
+    │   ├── errors.rs           # ContractError variants (stable discriminants)
+    │   ├── test.rs             # Unit and integration-style tests
+    │   ├── test_integer_safety.rs  # Fee/overflow boundary tests
+    │   └── test_volume.rs      # Volume tier tests
+    └── tests/
+        └── integration.rs      # Mock-token integration tests
 ```
 
 ---
 
-## Contract: `Cash-fllow`
+## Contract: `cash-fllow`
 
 The core escrow contract. Handles the full lifecycle of a marketplace transaction between a buyer and a seller, with optional arbiter and fee management.
 
@@ -76,6 +83,8 @@ admin → pause_token(token)    # blocks create_escrow + fund_escrow for that to
 admin → unpause_token(token)  # restores normal operation
          is_token_paused(token) → bool
 ```
+
+`pause` and `unpause` are admin-only and require the admin's authorization (same as `set_fee_percentage` and other admin actions).
 
 Use this when a specific token (e.g. USDC) is compromised while other tokens remain healthy.
 

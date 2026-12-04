@@ -45,11 +45,11 @@ No TODO, FIXME or unimplemented markers were found in the current source tree.
 
 ## This repository's backlog
 
-| Day | Task |
-| --- | --- |
-| 2 | Verify the module-reachability and error-code parity scripts after the crate rename. |
-| 3 | Add regression tests for fee calculation and dispute resolution paths. |
-| 4 | Finish the README link correction started in Day 1 and verify every documentation link. |
-| 5 | Run `cargo audit` and confirm all contract metadata URLs resolve. |
-| 6 | Update `contracts/README.md` and the deployment guide for the renamed crate. |
-| 7 | Build optimized WASM and record artifact sizes in the changelog. |
+| Day | Task | Status |
+| --- | --- | --- |
+| 2 | Verify the module-reachability and error-code parity scripts after the crate rename. | Completed in PR (scripts made path-independent; CI checks added). |
+| 3 | Add regression tests for fee calculation and dispute resolution paths. | Completed in PR (`test_regressions.rs`). |
+| 4 | Finish the README link correction started in Day 1 and verify every documentation link. | Completed in PR (docs link checker + fixed stale doc/link drift). |
+| 5 | Run `cargo audit` and confirm all contract metadata URLs resolve. | Completed in PR (audit run documented; metadata URLs/icon verified). |
+| 6 | Update `contracts/README.md` and the deployment guide for the renamed crate. | Completed in PR (crate/path naming and build instructions aligned). |
+| 7 | Build optimized WASM and record artifact sizes in the changelog. | Completed in PR (`CHANGELOG.md` records artifact sizes). |

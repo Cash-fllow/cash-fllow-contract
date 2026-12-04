@@ -77,7 +77,7 @@ find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.wasm' -print | sort
 
 if [ "$OPTIMIZE" = "true" ]; then
   if ! command -v wasm-opt >/dev/null 2>&1; then
-    echo "error: wasm-opt not available; install binaryen to enable post-build wasm optimization." >&2
+    echo "error: wasm-opt not available; install binaryen (or pass --no-optimize for local dev builds)." >&2
     exit 1
   fi
   echo "Found wasm-opt, optimizing generated artifacts..."
@@ -85,7 +85,7 @@ if [ "$OPTIMIZE" = "true" ]; then
     opt_file="${wasm_file%.wasm}.opt.wasm"
     wasm-opt -Oz -o "$opt_file" "$wasm_file"
     printf 'Optimized %s -> %s\n' "$wasm_file" "$opt_file"
-  done < <(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.wasm' | sort)
+  done < <(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.wasm' ! -name '*.opt.wasm' | sort)
 fi
 
 printf '\nProduction WASM build complete. Artifacts in %s\n' "$ARTIFACT_DIR"

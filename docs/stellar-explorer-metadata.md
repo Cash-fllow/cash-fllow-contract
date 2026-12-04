@@ -24,6 +24,9 @@ These values are bundled into the contract artifact and can be consumed by explo
 A companion metadata template is provided at:
 - `docs/stellar-expert-metadata.json`
 
+The canonical icon asset referenced by that template is stored in:
+- `docs/assets/cash-fllow-icon.png`
+
 This gives the ops/devrel team a canonical payload for explorer profiles, registry submissions, or internal metadata services.
 
 ---
@@ -32,7 +35,7 @@ This gives the ops/devrel team a canonical payload for explorer profiles, regist
 
 1. Keep `version` aligned with release tags.
 2. Keep homepage + repo links stable and publicly accessible.
-3. Use a deterministic icon URL (CDN/IPFS with immutable hash when possible).
+3. Use a deterministic icon URL (CDN/IPFS with immutable hash when possible). When using a repository-hosted icon, confirm the raw URL resolves (HTTP 200) before publishing.
 4. Update metadata alongside every production contract upgrade.
 
 ---
@@ -42,9 +45,10 @@ This gives the ops/devrel team a canonical payload for explorer profiles, regist
 After deployment, verify that metadata is discoverable:
 
 1. Build and deploy the updated WASM.
-2. Open the contract page on Stellar.expert.
-3. Confirm readable project identity fields (name/description/links).
-4. Cross-check values against `docs/stellar-expert-metadata.json`.
+2. Confirm the icon URL in `docs/stellar-expert-metadata.json` returns HTTP 200.
+3. Open the contract page on Stellar.expert.
+4. Confirm readable project identity fields (name/description/links).
+5. Cross-check values against `docs/stellar-expert-metadata.json`.
 
 ---
 

@@ -30,6 +30,9 @@ mod test_integer_safety;
 #[cfg(test)]
 mod test_volume;
 
+#[cfg(test)]
+mod test_regressions;
+
 /// The Cash-fllow escrow contract.
 ///
 /// Its public interface is implemented by the domain modules declared above.
