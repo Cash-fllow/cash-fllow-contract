@@ -3,6 +3,10 @@
 
 import re
 import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def extract_rust_codes(path):
@@ -26,8 +30,8 @@ def extract_ts_codes(path):
     return codes
 
 
-rust_codes = extract_rust_codes('contracts/cash-fllow/src/errors.rs')
-ts_codes = extract_ts_codes('sdk/error-codes.ts')
+rust_codes = extract_rust_codes(ROOT / 'contracts/cash-fllow/src/errors.rs')
+ts_codes = extract_ts_codes(ROOT / 'sdk/error-codes.ts')
 
 missing_in_ts = sorted(rust_codes - ts_codes)
 missing_in_rust = sorted(ts_codes - rust_codes)

@@ -7,7 +7,7 @@ test: build
 
 build:
 	stellar contract build
-	@ls -l target/wasm32v1-none/release/*.wasm
+	@find ../../target/wasm32v1-none/release -maxdepth 1 -type f -name '*.wasm' -print
 
 fmt:
 	cargo fmt --all
